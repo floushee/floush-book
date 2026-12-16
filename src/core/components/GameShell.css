@@ -1,0 +1,79 @@
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.game-shell__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 7.5rem;
+  /* The bottom padding keeps the content clear of the wavy line at the band's lower edge. */
+  padding: 0 2rem 1.5rem;
+  flex-shrink: 0;
+  isolation: isolate; /* keeps the band (z-index -1) behind the header's content */
+}
+
+.game-shell__band {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* The way back home: wide, sun-yellow and with a big arrow, so children notice it. */
+.game-shell__back-button {
+  margin-left: auto; /* pushes the button to the right end of the header */
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 4.5rem;
+  padding: 0 1rem 0 0.6rem;
+  border-radius: 22px;
+  --paint-fill: var(--color-sun);
+  --ink-width: 3.5px;
+  transition: transform 0.1s;
+}
+
+.game-shell__back-button:hover {
+  transform: scale(1.05);
+}
+
+.game-shell__back-button:active {
+  transform: translate(3px, 4px);
+}
+
+/* Every few seconds the arrow nudges to the left, inviting a tap. */
+.game-shell__back-arrow {
+  display: flex;
+  animation: nudge-left 3s ease-in-out infinite;
+}
+
+@keyframes nudge-left {
+  0%, 70%, 100% { transform: translateX(0); }
+  78% { transform: translateX(-8px); }
+  86% { transform: translateX(0); }
+  92% { transform: translateX(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-shell__back-arrow {
+    animation: none;
+  }
+}
+
+.game-shell__title {
+  margin: 0;
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.game-shell__content {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem;
+}

@@ -1,0 +1,101 @@
+.math-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  height: 100%;
+}
+
+.math-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: auto 0;
+  font-size: clamp(4rem, 12vw, 8rem);
+  line-height: 1;
+}
+
+.math-task__number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* --- Answer box: empty and dashed, then green (correct) or red outline (mistake) --- */
+
+.math-task__answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.3em;
+  padding: 0 0.2em;
+  border-radius: 28px;
+  --ink-style: dashed;
+  --ink-color: var(--color-ink-faded);
+  --paint-shadow: transparent;
+}
+
+.math-task__answer--correct {
+  --paint-fill: var(--color-sage);
+  --ink-style: solid;
+  --ink-color: var(--color-ink);
+  --paint-shadow: rgba(59, 51, 48, 0.16);
+  color: var(--color-card);
+  animation: pop 0.4s ease-out;
+}
+
+.math-task__answer--mistake {
+  --ink-style: solid;
+  --ink-color: var(--color-terracotta);
+  --ink-width: 6px;
+  color: var(--color-terracotta);
+  animation: shake 0.4s;
+}
+
+.math-task__cursor {
+  color: var(--color-ink-faded);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* --- Counting dots, in rows of five like a counting frame --- */
+
+.dot-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+}
+
+.dot {
+  position: relative;
+  width: clamp(1rem, 2.5vw, 1.6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-mustard);
+  filter: url(#paint-wash);
+}
+
+.dot--crossed-out {
+  background: var(--color-mustard-light);
+}
+
+/* A painted "X" over a taken-away dot. */
+.dot--crossed-out::before,
+.dot--crossed-out::after {
+  content: '';
+  position: absolute;
+  top: 42%;
+  left: -15%;
+  width: 130%;
+  height: 16%;
+  border-radius: 4px;
+  background: var(--color-terracotta);
+  transform: rotate(45deg);
+}
+
+.dot--crossed-out::after {
+  transform: rotate(-45deg);
+}

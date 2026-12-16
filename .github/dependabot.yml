@@ -1,0 +1,19 @@
+# Dependabot keeps the dependencies up to date with weekly pull requests.
+version: 2
+updates:
+  # npm packages (React, Vite, TypeScript, ...)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Fewer pull requests: all minor and patch updates of dev tools come together.
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  # The actions used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

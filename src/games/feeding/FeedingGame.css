@@ -1,0 +1,166 @@
+.feeding-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* --- The animal and its thought bubble --- */
+
+.feeding-stage {
+  --animal-size: min(20rem, 42vh, 60vw);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin: auto 0;
+}
+
+.feeding-animal {
+  width: var(--animal-size);
+  aspect-ratio: 1;
+  animation: pop 0.4s ease-out;
+}
+
+/* The face is drawn at a fixed size; here it grows with the screen. */
+.feeding-animal svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Wrong food: the animal shakes its head. */
+.feeding-animal--refusing {
+  animation: shake 0.5s;
+}
+
+/* The right food: the head bobs up and down while it chews. */
+.feeding-animal--eating {
+  animation: chew 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes chew {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.04, 0.95) translateY(4px); }
+}
+
+/* Two small dots lead from the animal's head up to the bubble, like in comics. */
+.feeding-thought {
+  position: relative;
+  width: calc(var(--animal-size) * 0.55);
+  aspect-ratio: 1;
+  margin-left: -1rem;
+}
+
+.feeding-thought__bubble,
+.feeding-thought__dot {
+  position: absolute;
+  border-radius: 50%;
+  --paint-shadow: transparent;
+}
+
+.feeding-thought__bubble {
+  top: 0;
+  right: 0;
+  width: 80%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--animal-size) * 0.24);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.feeding-thought__dot {
+  left: 12%;
+  bottom: 22%;
+  width: 14%;
+  aspect-ratio: 1;
+}
+
+.feeding-thought__dot--small {
+  left: 0;
+  bottom: 6%;
+  width: 8%;
+}
+
+/* --- The table with the food --- */
+
+.feeding-table {
+  display: flex;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.feeding-food {
+  --food-size: min(9rem, 18vh, 26vw);
+  width: var(--food-size);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  font-size: calc(var(--food-size) * 0.6);
+  cursor: grab;
+  /* Without this, dragging with a finger would scroll the page instead. */
+  touch-action: none;
+  /* The position while dragging comes from FeedingGame; when let go, it glides back to the table. */
+  translate: var(--drag-x, 0) var(--drag-y, 0);
+  transition: translate 0.35s ease-out, scale 0.2s;
+}
+
+.feeding-food:hover {
+  scale: 1.06;
+}
+
+/*
+ * Picked up: a bit bigger, on top of everything, and it follows the pointer without delay.
+ * Only the food flies, without its card: the watercolor card is see-through,
+ * so the animal's face would shine through it.
+ */
+.feeding-food--dragged {
+  z-index: 5;
+  scale: 1.15;
+  cursor: grabbing;
+  transition: none;
+  --paint-fill: transparent;
+  --ink-width: 0;
+  --paint-shadow: transparent;
+}
+
+/* Eaten: it shrinks into the mouth right where it was let go, still without its card. */
+.feeding-food--eaten {
+  z-index: 5;
+  transition: none;
+  --paint-fill: transparent;
+  --ink-width: 0;
+  --paint-shadow: transparent;
+  animation: get-eaten 0.4s ease-in forwards;
+}
+
+@keyframes get-eaten {
+  to { scale: 0; opacity: 0; }
+}
+
+.feeding-food-picture {
+  line-height: 1;
+  pointer-events: none;
+  /* Soften the emoji, so it looks painted like everything else. */
+  filter: url(#paint-picture) saturate(0.85);
+}
+
+/* The paint filter leaves the picture slightly see-through. Over the animal it must be solid. */
+.feeding-food--dragged .feeding-food-picture,
+.feeding-food--eaten .feeding-food-picture {
+  filter: saturate(0.85) drop-shadow(3px 5px 0 rgba(59, 51, 48, 0.2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feeding-animal,
+  .feeding-thought__bubble {
+    animation: none !important;
+  }
+
+  .feeding-food {
+    transition: none;
+  }
+}

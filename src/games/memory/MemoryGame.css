@@ -1,0 +1,121 @@
+.memory-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+/*
+ * The cards are as big as possible while the whole board still fits:
+ * limited by the screen height (rows), the screen width (columns) and 11rem.
+ */
+.memory-board {
+  --gap: 1.25rem;
+  --card-size: min(
+    11rem,
+    calc((100vh - 15rem) / var(--rows) - var(--gap)),
+    calc((100vw - 4rem) / var(--columns) - var(--gap))
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--card-size));
+  gap: var(--gap);
+  margin: auto 0;
+}
+
+/* --- One card: a back and a front, on top of each other --- */
+
+.memory-card {
+  position: relative;
+  width: var(--card-size);
+  aspect-ratio: 1;
+}
+
+/*
+ * Turning a card over: it gets narrow, swaps its face, and gets wide again.
+ * The face swap is delayed to the middle of the animation, when the card is narrowest.
+ */
+.memory-card--open {
+  animation: turn-over-open 0.3s ease-in-out;
+}
+
+.memory-card--closed {
+  animation: turn-over-closed 0.3s ease-in-out;
+}
+
+/* Two keyframe sets with the same steps, so the animation restarts on every turn. */
+@keyframes turn-over-open {
+  50% { transform: scaleX(0.05); }
+}
+
+@keyframes turn-over-closed {
+  50% { transform: scaleX(0.05); }
+}
+
+.memory-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  transition: opacity 0s 0.15s;
+}
+
+.memory-card--closed .memory-card__front,
+.memory-card--open .memory-card__back {
+  opacity: 0;
+}
+
+.memory-card--closed:hover {
+  transform: translateY(-4px);
+}
+
+.memory-card--closed:active {
+  transform: translate(2px, 4px);
+}
+
+/* The back: plum paint with a light splash in the middle. All backs look the same. */
+.memory-card__back {
+  --paint-fill: var(--color-plum);
+}
+
+.memory-card__back-pattern {
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-plum-light);
+  opacity: 0.7;
+  filter: url(#paint-wash);
+}
+
+.memory-card__picture {
+  font-size: calc(var(--card-size) * 0.55);
+  line-height: 1;
+  /* Soften the emoji, so it looks painted like everything else. */
+  filter: url(#paint-picture) saturate(0.85);
+}
+
+/* A found pair: green outline, and a little hop. They stay on the board. */
+.memory-card--found .memory-card__front {
+  --ink-color: var(--color-sage-dark);
+  --ink-width: 6px;
+  animation: pop 0.4s ease-out;
+}
+
+/* Two different cards: a small wobble before they turn back. */
+.memory-card--mismatch .memory-card__front {
+  animation: shake 0.4s 0.3s;
+}
+
+/* All pairs found: the whole board bounces. */
+.memory-board--finished .memory-card__front {
+  animation: bounce 0.3s ease-in-out 4 alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card,
+  .memory-card__front {
+    animation: none !important;
+  }
+}

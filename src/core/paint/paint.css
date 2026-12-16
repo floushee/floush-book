@@ -1,0 +1,73 @@
+/*
+ * `.painted` turns any element into a hand-painted shape: a watercolor fill
+ * (::before) and a wobbly ink outline (::after), both behind the content.
+ * The shape follows the element's own border-radius.
+ *
+ * Customize it with these variables:
+ *   --paint-fill     fill color
+ *   --ink-color      outline color
+ *   --ink-width      outline width; 0 = no outline
+ *   --ink-style      solid or dashed
+ *   --paint-shadow   color of the soft shadow; transparent = none
+ */
+
+/*
+ * :where() keeps these rules weak, so any class that sets one of them wins.
+ * The defaults are set on every painted element, so a painted element inside
+ * another one (a label on a piano key) never inherits its parent's colors.
+ */
+:where(.painted) {
+  position: relative;
+  background: none;
+  --paint-fill: var(--color-card);
+  --ink-color: var(--color-ink);
+  --ink-width: 3px;
+  --ink-style: solid;
+  --paint-shadow: rgba(59, 51, 48, 0.16);
+}
+
+.painted {
+  isolation: isolate; /* keeps the paint layers (z-index -1) behind this element's content */
+}
+
+.painted::before,
+.painted::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.painted::before {
+  background: var(--paint-fill);
+  box-shadow: 5px 7px 0 var(--paint-shadow);
+  /* A little off the outline, like paint that went over the line. */
+  transform: translate(1.5px, 2px);
+  filter: url(#paint-wash);
+}
+
+.painted::after {
+  border: var(--ink-width) var(--ink-style) var(--ink-color);
+  filter: url(#paint-ink);
+}
+
+/*
+ * Watercolor is slightly see-through. Add `.painted--opaque` where nothing
+ * behind may shine through (e.g. black piano keys lying on top of white ones).
+ */
+.painted--opaque::before {
+  filter: url(#paint-ink);
+}
+
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  z-index: 100;
+}
