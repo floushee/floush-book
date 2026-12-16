@@ -1,0 +1,154 @@
+/* --- Birds: fly from left to right across the whole screen, again and again --- */
+
+.flying-bird {
+  position: absolute;
+  left: 0;
+  animation-name: fly-across;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fly-across {
+  from { translate: -80px 0; }
+  to { translate: calc(100vw + 80px) 0; }
+}
+
+.flying-bird__float {
+  animation: float 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { translate: 0 -8px; }
+  to { translate: 0 10px; }
+}
+
+/* The wing swings around the shoulder. */
+.flying-bird__wing {
+  transform-box: view-box;
+  transform-origin: 27px 26px;
+  animation: flap 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  from { rotate: -10deg; }
+  to { rotate: 105deg; }
+}
+
+/*
+ * --- Rabbits ---
+ *
+ * Every rabbit animation is built on one hop: --hop-seconds long, the jump in
+ * its first 30 %, then a rest. A walk is 8 hops (4 to the right, 4 back), so
+ * the walk and the legs stay in step. All animations of a rabbit start with
+ * the same --head-start.
+ */
+
+.hopping-rabbit {
+  --hop-length: 46px;
+  position: absolute;
+  animation: walk calc(var(--hop-seconds) * 8) ease-in-out var(--head-start) infinite;
+}
+
+/*
+ * Left and right. One hop is 12.5 % of the walk; the rabbit moves forward
+ * only during the jump (the first 3.75 %) and sits still for the rest.
+ * `scale: -1 1` mirrors it so it looks the other way; it turns while it sits.
+ */
+@keyframes walk {
+  0% { translate: 0 0; scale: 1 1; }
+  3.75%, 12.5% { translate: calc(var(--hop-length) * 1) 0; }
+  16.25%, 25% { translate: calc(var(--hop-length) * 2) 0; }
+  28.75%, 37.5% { translate: calc(var(--hop-length) * 3) 0; }
+  41.25%, 50% { translate: calc(var(--hop-length) * 4) 0; }
+  46% { scale: 1 1; }
+  46.1% { scale: -1 1; }
+  53.75%, 62.5% { translate: calc(var(--hop-length) * 3) 0; }
+  66.25%, 75% { translate: calc(var(--hop-length) * 2) 0; }
+  78.75%, 87.5% { translate: calc(var(--hop-length) * 1) 0; }
+  91.25% { translate: 0 0; }
+  96% { scale: -1 1; }
+  96.1% { scale: 1 1; }
+  100% { translate: 0 0; scale: 1 1; }
+}
+
+/* Up and down: nose up on the way up, a little squash on landing. */
+.hopping-rabbit__jump {
+  transform-origin: 50% 100%;
+  animation: jump var(--hop-seconds) var(--head-start) infinite;
+}
+
+@keyframes jump {
+  0% { translate: 0 0; rotate: 0deg; scale: 1 1; animation-timing-function: ease-out; }
+  15% { translate: 0 -34px; rotate: -10deg; scale: 1 1; animation-timing-function: ease-in; }
+  28% { translate: 0 0; rotate: 6deg; scale: 1 1; }
+  32% { rotate: 0deg; scale: 1.08 0.9; }
+  38%, 100% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+}
+
+/* The hind leg kicks back from the hip as the rabbit takes off. */
+.rabbit__hind-leg {
+  transform-box: view-box;
+  transform-origin: 32px 48px;
+  animation: kick var(--hop-seconds) var(--head-start) infinite;
+}
+
+@keyframes kick {
+  0%, 30%, 100% { rotate: 0deg; }
+  7% { rotate: 55deg; }
+  22% { rotate: 15deg; }
+}
+
+/* The front leg reaches forward in the air. */
+.rabbit__front-leg {
+  transform-box: view-box;
+  transform-origin: 61px 59px;
+  animation: reach var(--hop-seconds) var(--head-start) infinite;
+}
+
+@keyframes reach {
+  0%, 30%, 100% { rotate: 0deg; }
+  12% { rotate: -55deg; }
+}
+
+/* The ears sway all the time, each a little differently, like the birds' wings. */
+.rabbit__ear {
+  transform-box: view-box;
+  transform-origin: 67px 26px;
+  animation: ear-sway 1.3s ease-in-out infinite alternate;
+}
+
+.rabbit__ear--far {
+  transform-origin: 75px 25px;
+  animation-duration: 1.7s;
+  animation-delay: -0.6s;
+}
+
+@keyframes ear-sway {
+  from { rotate: -9deg; }
+  to { rotate: 8deg; }
+}
+
+.rabbit__nose {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twitch 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes twitch {
+  to { scale: 1.3; }
+}
+
+/* Without motion, the animals stay where they are, in the sky and in the grass. */
+@media (prefers-reduced-motion: reduce) {
+  .flying-bird,
+  .flying-bird__float,
+  .flying-bird__wing,
+  .hopping-rabbit,
+  .hopping-rabbit__jump,
+  .rabbit__hind-leg,
+  .rabbit__front-leg,
+  .rabbit__ear,
+  .rabbit__nose {
+    animation-play-state: paused;
+  }
+}

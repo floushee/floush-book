@@ -20,6 +20,15 @@
   pointer-events: none;
 }
 
+.home-scenery__sky-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Down to just below the title, above the game cards. */
+  height: 42%;
+}
+
 .home-scenery__sky {
   position: absolute;
   top: 0;
@@ -33,6 +42,11 @@
   top: 0;
   right: 30px;
   width: 240px;
+}
+
+.home-scenery__cloud {
+  position: absolute;
+  overflow: visible;
 }
 
 .home-scenery__hills {
@@ -70,14 +84,14 @@
 
 /* --- Game cards --- */
 
-/* Five cards fit in one row. With more games, the cards wrap and stay centered. */
+/* Six cards fit in one row on a laptop screen. On smaller screens, the cards wrap and stay centered. */
 .home__games {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.75rem;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 76rem;
+  max-width: 78rem;
 }
 
 .game-card {
@@ -86,9 +100,9 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  width: 13rem;
-  min-height: 16.5rem;
-  padding: 1.5rem 1rem;
+  width: 11.25rem;
+  min-height: 15.5rem;
+  padding: 1.5rem 0.6rem;
   border-radius: 28px;
   transition: transform 0.15s;
 }
@@ -106,10 +120,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 150px;
-  height: 150px;
+  width: 140px;
+  height: 140px;
 }
 
 .game-card__title {
-  font-size: 2rem;
+  font-size: 1.8rem;
 }
