@@ -57,6 +57,34 @@
   height: 160px;
 }
 
+/* --- Music on/off, in the top left corner --- */
+
+.music-toggle {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  transition: transform 0.1s;
+}
+
+.music-toggle:hover {
+  transform: scale(1.06);
+}
+
+.music-toggle:active {
+  transform: translate(2px, 3px);
+}
+
+.music-toggle--off {
+  --paint-fill: var(--color-paper);
+  --paint-shadow: transparent;
+}
+
 /* --- Title --- */
 
 .home__title-area {
@@ -104,6 +132,8 @@
   min-height: 15.5rem;
   padding: 1.5rem 0.6rem;
   border-radius: 28px;
+  /* No CSS outline: the InkFrame inside the card draws it, without the filter's small jumps. */
+  --ink-width: 0;
   transition: transform 0.15s;
 }
 

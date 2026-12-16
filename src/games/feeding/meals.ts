@@ -1,9 +1,9 @@
 import { pickRandom, shuffle } from '../../core/random';
 
-export type Animal = 'rabbit' | 'mouse' | 'cat' | 'dog' | 'bear';
-export type Food = 'carrot' | 'cheese' | 'fish' | 'bone' | 'honey';
+export type Animal = 'rabbit' | 'mouse' | 'cat' | 'dog' | 'bear' | 'monkey' | 'panda' | 'chick' | 'squirrel' | 'pig';
+export type Food = 'carrot' | 'cheese' | 'fish' | 'bone' | 'honey' | 'banana' | 'bamboo' | 'corn' | 'nut' | 'apple';
 
-const ANIMALS: Animal[] = ['rabbit', 'mouse', 'cat', 'dog', 'bear'];
+const ANIMALS: Animal[] = ['rabbit', 'mouse', 'cat', 'dog', 'bear', 'monkey', 'panda', 'chick', 'squirrel', 'pig'];
 
 /** Each animal eats the food children know from picture books. */
 export const FAVORITE_FOOD: Record<Animal, Food> = {
@@ -12,6 +12,11 @@ export const FAVORITE_FOOD: Record<Animal, Food> = {
   cat: 'fish',
   dog: 'bone',
   bear: 'honey',
+  monkey: 'banana',
+  panda: 'bamboo',
+  chick: 'corn',
+  squirrel: 'nut',
+  pig: 'apple',
 };
 
 /** The foods are emoji pictures, softened with the paint filter like the memory cards. */
@@ -21,6 +26,11 @@ export const FOOD_PICTURES: Record<Food, string> = {
   fish: '🐟',
   bone: '🦴',
   honey: '🍯',
+  banana: '🍌',
+  bamboo: '🎋',
+  corn: '🌽',
+  nut: '🌰',
+  apple: '🍎',
 };
 
 /** How many foods lie in front of the animal: its favorite and some that it does not want. */

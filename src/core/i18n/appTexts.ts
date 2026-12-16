@@ -4,11 +4,13 @@ import type { Translations } from './locale';
 interface AppTexts {
   appTitle: string;
   backToHome: string;
+  backgroundMusic: string;
 }
 
 export const appTexts: Translations<AppTexts> = {
   de: {
     appTitle: 'Floush Book',
     backToHome: 'Zurück zur Startseite',
+    backgroundMusic: 'Hintergrundmusik',
   },
 };

@@ -4,6 +4,7 @@
  *
  * Game sounds are kept quiet and gentle: soft sine tones, low volumes,
  * short and never shrill. The piano is the only game that is meant to be loud.
+ * The background music (backgroundMusic.ts) is quieter still.
  */
 
 export interface ToneOptions {
@@ -81,6 +82,8 @@ export interface NoteOptions extends ToneOptions {
   delaySeconds?: number;
   /** Let the pitch slide to this frequency during the note, e.g. for a "pop" or a sigh. */
   glideToFrequency?: number;
+  /** Play through this channel (see `createChannel`) instead of straight to the master volume. */
+  channel?: AudioNode;
 }
 
 /**
@@ -89,10 +92,10 @@ export interface NoteOptions extends ToneOptions {
  */
 export function playNote(
   frequency: number,
-  { waveform = 'sine', volume = 0.12, durationSeconds = 0.25, delaySeconds = 0, glideToFrequency }: NoteOptions = {},
+  { waveform = 'sine', volume = 0.12, durationSeconds = 0.25, delaySeconds = 0, glideToFrequency, channel }: NoteOptions = {},
 ): void {
   const context = getAudioContext();
-  const { oscillator, gain } = createVoice(context, frequency, waveform);
+  const { oscillator, gain } = createVoice(context, frequency, waveform, channel);
   const start = context.currentTime + delaySeconds;
   const end = start + durationSeconds;
 
@@ -110,12 +113,47 @@ export function playNote(
   oscillator.stop(end + 0.05);
 }
 
-function createVoice(context: AudioContext, frequency: number, waveform: OscillatorType) {
+/**
+ * A volume control for a group of sounds, between them and the master volume.
+ * The background music uses one, so it can fade in and out on its own.
+ */
+export function createChannel(volume: number): GainNode {
+  const context = getAudioContext();
+  const channel = context.createGain();
+  channel.gain.value = volume;
+  channel.connect(getMasterVolume(context));
+  return channel;
+}
+
+/** The audio clock in seconds. Sounds are timed against it, not against `Date.now()`. */
+export function getAudioTime(): number {
+  return getAudioContext().currentTime;
+}
+
+/**
+ * Browsers only allow sound after the user has clicked, tapped or pressed a key.
+ * Calls `callback` right away if that has already happened, otherwise on the first interaction.
+ */
+export function whenAudioIsAllowed(callback: () => void): void {
+  if (navigator.userActivation?.hasBeenActive) {
+    callback();
+    return;
+  }
+  const onFirstInteraction = () => {
+    window.removeEventListener('pointerdown', onFirstInteraction);
+    window.removeEventListener('keydown', onFirstInteraction);
+    callback();
+  };
+  window.addEventListener('pointerdown', onFirstInteraction);
+  window.addEventListener('keydown', onFirstInteraction);
+}
+
+function createVoice(context: AudioContext, frequency: number, waveform: OscillatorType, channel?: AudioNode) {
   const oscillator = context.createOscillator();
   oscillator.type = waveform;
   oscillator.frequency.value = frequency;
 
   const gain = context.createGain();
-  oscillator.connect(gain).connect(getMasterVolume(context));
+  oscillator.connect(gain).connect(channel ?? getMasterVolume(context));
   return { oscillator, gain };
 }

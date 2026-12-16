@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { playClosePageSound, playOpenPageSound } from './core/audio/gameSounds';
+import { useBackgroundMusic, useMusicSetting } from './core/audio/musicSetting';
 import { GameShell } from './core/components/GameShell';
 import { DEFAULT_LOCALE, LocaleProvider } from './core/i18n/locale';
 import { parseGameId, useCurrentPath } from './core/navigation/hashRoute';
@@ -12,6 +13,9 @@ export function App() {
   const gameId = parseGameId(path);
   const game = gameId ? findGame(gameId) : undefined;
   usePageChangeSound(path, Boolean(game));
+
+  const { isMusicOn } = useMusicSetting();
+  useBackgroundMusic(isMusicOn && !game?.silencesBackgroundMusic);
 
   return (
     <LocaleProvider locale={DEFAULT_LOCALE}>

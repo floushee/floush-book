@@ -9,5 +9,6 @@ export const pianoGame: GameDefinition = {
   color: palette.blue,
   lightColor: palette.blueLight,
   title: { de: 'Klavier' },
+  silencesBackgroundMusic: true,
   Component: lazy(() => import('./PianoGame')),
 };

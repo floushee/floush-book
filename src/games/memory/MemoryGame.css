@@ -23,33 +23,30 @@
   margin: auto 0;
 }
 
-/* --- One card: a back and a front, on top of each other --- */
+/* --- One card: a back and a front, back to back --- */
 
 .memory-card {
   position: relative;
   width: var(--card-size);
   aspect-ratio: 1;
+  perspective: 900px;
 }
 
 /*
- * Turning a card over: it gets narrow, swaps its face, and gets wide again.
- * The face swap is delayed to the middle of the animation, when the card is narrowest.
+ * Turning a card over: the card turns around in 3D. The front is painted on
+ * the other side (turned by 180°), and each face is hidden while it faces
+ * away. Both faces stay fully visible all the time otherwise, so no face can
+ * get stuck invisible, as could happen with the earlier opacity swap.
  */
-.memory-card--open {
-  animation: turn-over-open 0.3s ease-in-out;
+.memory-card__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: rotate 0.35s ease-in-out;
 }
 
-.memory-card--closed {
-  animation: turn-over-closed 0.3s ease-in-out;
-}
-
-/* Two keyframe sets with the same steps, so the animation restarts on every turn. */
-@keyframes turn-over-open {
-  50% { transform: scaleX(0.05); }
-}
-
-@keyframes turn-over-closed {
-  50% { transform: scaleX(0.05); }
+.memory-card--open .memory-card__inner {
+  rotate: y 180deg;
 }
 
 .memory-card__face {
@@ -59,12 +56,18 @@
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  transition: opacity 0s 0.15s;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.memory-card--closed .memory-card__front,
-.memory-card--open .memory-card__back {
-  opacity: 0;
+/*
+ * Each face gets a solid color under its watercolor. Watercolor is slightly
+ * see-through, and some browsers still draw the hidden face's paint, so
+ * without it the purple back would shine through the open card.
+ */
+.memory-card__front {
+  rotate: y 180deg;
+  background: var(--color-card);
 }
 
 .memory-card--closed:hover {
@@ -78,6 +81,7 @@
 /* The back: plum paint with a light splash in the middle. All backs look the same. */
 .memory-card__back {
   --paint-fill: var(--color-plum);
+  background: var(--color-plum);
 }
 
 .memory-card__back-pattern {
@@ -103,18 +107,25 @@
   animation: pop 0.4s ease-out;
 }
 
-/* Two different cards: a small wobble before they turn back. */
-.memory-card--mismatch .memory-card__front {
+/*
+ * Two different cards: a small wobble before they turn back.
+ * The whole card moves (not only its front), so the back never peeks out from behind.
+ */
+.memory-card--mismatch .memory-card__inner {
   animation: shake 0.4s 0.3s;
 }
 
 /* All pairs found: the whole board bounces. */
-.memory-board--finished .memory-card__front {
+.memory-board--finished .memory-card__inner {
   animation: bounce 0.3s ease-in-out 4 alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .memory-card,
+  .memory-card__inner {
+    transition: none;
+    animation: none !important;
+  }
+
   .memory-card__front {
     animation: none !important;
   }

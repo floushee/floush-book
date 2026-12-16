@@ -92,11 +92,13 @@ export default function MemoryGame() {
               onClick={() => turnOver(card)}
               aria-label={isOpen ? card.picture : texts.closedCard}
             >
-              <span className="memory-card__face memory-card__back painted" aria-hidden="true">
-                <span className="memory-card__back-pattern" />
-              </span>
-              <span className="memory-card__face memory-card__front painted" aria-hidden="true">
-                <span className="memory-card__picture">{card.picture}</span>
+              <span className="memory-card__inner">
+                <span className="memory-card__face memory-card__back painted" aria-hidden="true">
+                  <span className="memory-card__back-pattern" />
+                </span>
+                <span className="memory-card__face memory-card__front painted" aria-hidden="true">
+                  <span className="memory-card__picture">{card.picture}</span>
+                </span>
               </span>
             </button>
           );

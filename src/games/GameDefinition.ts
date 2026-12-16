@@ -17,6 +17,8 @@ export interface GameDefinition {
   lightColor: string;
   /** Name of the game, for parents and screen readers. */
   title: Translations<string>;
+  /** True for games with their own music, like the piano: the background music pauses there. */
+  silencesBackgroundMusic?: boolean;
   /** The game itself. It is loaded lazily, only when the game is opened. */
   Component: LazyExoticComponent<ComponentType>;
 }

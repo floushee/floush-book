@@ -1,11 +1,13 @@
 import { appTexts } from '../core/i18n/appTexts';
 import { useTranslation } from '../core/i18n/locale';
 import { navigateTo, routes } from '../core/navigation/hashRoute';
+import { InkFrame } from '../core/paint/InkFrame';
 import { PaintBlob } from '../core/paint/PaintBlob';
 import { palette } from '../core/paint/palette';
 import type { GameDefinition } from '../games/GameDefinition';
 import { games } from '../games/registry';
 import { HomeScenery } from './HomeScenery';
+import { MusicToggle } from './MusicToggle';
 import './HomeScreen.css';
 
 /** The start page: one big painted card per game. */
@@ -15,6 +17,7 @@ export function HomeScreen() {
   return (
     <div className="home">
       <HomeScenery />
+      <MusicToggle />
 
       <div className="home__title-area">
         <BrushStroke />
@@ -45,6 +48,8 @@ function GameCard({ game, blobVariant }: { game: GameDefinition; blobVariant: nu
         <Icon size={100} />
       </span>
       <span className="game-card__title">{title}</span>
+      {/* The card's outline. The radius matches .game-card's border-radius. */}
+      <InkFrame radius={28} seed={blobVariant + 1} />
     </button>
   );
 }
