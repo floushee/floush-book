@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { playClosePageSound, playOpenPageSound } from './core/audio/gameSounds';
 import { useBackgroundMusic, useMusicSetting } from './core/audio/musicSetting';
 import { GameShell } from './core/components/GameShell';
+import { useWindowEvent } from './core/hooks/useWindowEvent';
 import { DEFAULT_LOCALE, LocaleProvider } from './core/i18n/locale';
 import { parseGameId, useCurrentPath } from './core/navigation/hashRoute';
 import { PaintFilters, PaperTexture } from './core/paint/PaintFilters';
@@ -13,6 +14,9 @@ export function App() {
   const gameId = parseGameId(path);
   const game = gameId ? findGame(gameId) : undefined;
   usePageChangeSound(path, Boolean(game));
+
+  // The right-click menu would only confuse children (and lead them out of the app).
+  useWindowEvent('contextmenu', (event) => event.preventDefault());
 
   const { isMusicOn } = useMusicSetting();
   useBackgroundMusic(isMusicOn && !game?.silencesBackgroundMusic);

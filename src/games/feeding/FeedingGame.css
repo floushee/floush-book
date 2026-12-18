@@ -100,7 +100,7 @@
   justify-content: center;
   border-radius: 28px;
   font-size: calc(var(--food-size) * 0.6);
-  cursor: grab;
+  cursor: var(--cursor-active);
   /* Without this, dragging with a finger would scroll the page instead. */
   touch-action: none;
   /* The position while dragging comes from FeedingGame; when let go, it glides back to the table. */
@@ -120,7 +120,6 @@
 .feeding-food--dragged {
   z-index: 5;
   scale: 1.15;
-  cursor: grabbing;
   transition: none;
   --paint-fill: transparent;
   --ink-width: 0;

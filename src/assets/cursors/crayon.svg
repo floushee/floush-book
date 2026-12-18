@@ -1,0 +1,16 @@
+<!--
+  The cursor on the drawing canvas: a crayon whose tip is the hotspot (5 43).
+  It is drawn lying flat, pointing left, and then tilted up by 45 degrees around its tip.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g transform="rotate(-45 5 43)" stroke="#3B3330" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- body -->
+    <path d="M17 37.5 L48 37.5 L48 48.5 L17 48.5 Z" fill="#6C8EBF"/>
+    <!-- paper wrapper stripe -->
+    <path d="M27 37.5 L27 48.5 M37 37.5 L37 48.5" fill="none" stroke="#CAD8EC"/>
+    <!-- end cap -->
+    <path d="M48 37.5 Q53 38 53 43 Q53 48 48 48.5 Z" fill="#CAD8EC"/>
+    <!-- sharpened tip -->
+    <path d="M17 37.5 L5 43 L17 48.5 Z" fill="#6C8EBF"/>
+  </g>
+</svg>

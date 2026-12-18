@@ -8,11 +8,14 @@ parents and screen readers.
 npm install
 npm run dev        # development server
 npm run build      # type-check + production build into dist/
+npm run app        # build, then open it as a full-screen desktop app (Electron)
+npm run app:dev    # desktop app on the dev server, in a normal window with DevTools
 ```
 
 ## Project structure
 
 ```
+electron/main.js          The desktop app window (kiosk mode)
 src/
   App.tsx                 Shows the home screen or the game in the URL (#/games/<id>)
   home/                   Home screen with one tile per game
@@ -63,10 +66,20 @@ SIL Open Font License; the license texts are next to the font files.
    missing the new language. Fill them in.
 3. Pass the locale to `<LocaleProvider>` in `App.tsx` (for example from a settings screen).
 
-## Desktop app later
+## Desktop app
 
-The build uses relative paths (`base: './'`) and hash routing, so `dist/` also
-works when loaded from disk, e.g. with Electron's `loadFile('dist/index.html')`.
+`electron/main.js` opens `dist/index.html` in a kiosk window, so children cannot
+reach other tabs, websites or the desktop: it is full screen without a window
+frame, Escape and F11 do not leave it, and there is no menu (so no reload, zoom
+or DevTools shortcuts). Links and new windows are blocked. Parents close it with
+Alt+F4 (Cmd+Q on macOS).
+
+The build uses relative paths (`base: './'`) and hash routing, which is why
+`dist/` works when loaded from disk.
+
+The app itself blocks the right-click menu (`App.tsx`) and uses painted cursors
+from `src/assets/cursors/` (set as `--cursor-*` variables in `styles/global.css`),
+in the browser as well.
 
 ## Publishing
 

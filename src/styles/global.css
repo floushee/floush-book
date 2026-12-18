@@ -29,6 +29,15 @@
   font-family: 'Gaegu', 'Itim', cursive;
   font-weight: 700;
   color: var(--color-ink);
+
+  /*
+   * Painted cursors, larger than the system ones so small children can find them.
+   * The two numbers are the hotspot: the pixel of the image that clicks.
+   * After the comma comes the system cursor, in case the image cannot be shown.
+   */
+  --cursor-normal: url('../assets/cursors/arrow.svg') 7 5, default;
+  --cursor-active: url('../assets/cursors/arrow-active.svg') 7 5, pointer;
+  --cursor-crayon: url('../assets/cursors/crayon.svg') 5 43, crosshair;
 }
 
 * {
@@ -48,6 +57,7 @@ body {
   user-select: none;
   -webkit-user-select: none;
   overscroll-behavior: none;
+  cursor: var(--cursor-normal);
 }
 
 button {
@@ -55,7 +65,7 @@ button {
   color: inherit;
   border: none;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-active);
   touch-action: manipulation;
 }
 
