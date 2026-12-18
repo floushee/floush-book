@@ -20,20 +20,20 @@ export function GameShell({ game }: { game: GameDefinition }) {
 
   return (
     <div className="game-shell">
-      <header className="game-shell__header">
+      <header className="game-shell-header">
         <PaintedHeaderBand color={game.color} />
         <Icon size={54} />
-        <h1 className="game-shell__title">{title}</h1>
+        <h1 className="game-shell-title">{title}</h1>
         {/* Arrow + house: "go back home". Big and yellow, so it clearly looks like a button. */}
-        <button className="game-shell__back-button painted" onClick={goHome} aria-label={texts.backToHome}>
-          <span className="game-shell__back-arrow">
+        <button className="game-shell-back-button painted" onClick={goHome} aria-label={texts.backToHome}>
+          <span className="game-shell-back-arrow">
             <BackArrowIcon size={48} />
           </span>
           <HomeIcon size={38} />
         </button>
       </header>
 
-      <main className="game-shell__content">
+      <main className="game-shell-content">
         <Suspense fallback={null}>
           <Game />
         </Suspense>
@@ -45,7 +45,7 @@ export function GameShell({ game }: { game: GameDefinition }) {
 /** A band of watercolor across the top, with a wavy, hand-drawn lower edge. */
 function PaintedHeaderBand({ color }: { color: string }) {
   return (
-    <svg className="game-shell__band" viewBox="0 0 1280 120" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="game-shell-band" viewBox="0 0 1280 120" preserveAspectRatio="none" aria-hidden="true">
       <path
         d="M-20 -30 H1300 V106 C1100 118 900 100 700 110 C480 119 260 102 -20 114 Z"
         fill={color}

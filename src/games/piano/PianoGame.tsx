@@ -82,9 +82,9 @@ export default function PianoGame() {
             tabIndex={-1}
           >
             {/* White keys carry their color as a painted patch on the lower part. */}
-            {!pianoKey.isBlack && <span className="piano-key__color painted" />}
-            <span className="piano-key__note-name">{names[pianoKey.semitone]}</span>
-            <span className="piano-key__computer-key painted">
+            {!pianoKey.isBlack && <span className="piano-key-color painted" />}
+            <span className="piano-key-note-name">{names[pianoKey.semitone]}</span>
+            <span className="piano-key-computer-key painted">
               {findKeyLabel(keyboardLayout, pianoKey.keyboardCode)}
             </span>
           </button>

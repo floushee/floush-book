@@ -17,7 +17,7 @@
   line-height: 1;
 }
 
-.math-task__number {
+.math-task-number {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,7 +26,7 @@
 
 /* --- Answer box: empty and dashed, then green (correct) or red outline (mistake) --- */
 
-.math-task__answer {
+.math-task-answer {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,7 +39,7 @@
   --paint-shadow: transparent;
 }
 
-.math-task__answer--correct {
+.math-task-answer--correct {
   --paint-fill: var(--color-sage);
   --ink-style: solid;
   --ink-color: var(--color-ink);
@@ -48,7 +48,7 @@
   animation: pop 0.4s ease-out;
 }
 
-.math-task__answer--mistake {
+.math-task-answer--mistake {
   --ink-style: solid;
   --ink-color: var(--color-terracotta);
   --ink-width: 6px;
@@ -56,7 +56,7 @@
   animation: shake 0.4s;
 }
 
-.math-task__cursor {
+.math-task-cursor {
   color: var(--color-ink-faded);
   animation: pulse 1.2s ease-in-out infinite;
 }

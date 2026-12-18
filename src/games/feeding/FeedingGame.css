@@ -51,14 +51,14 @@
   margin-left: -1rem;
 }
 
-.feeding-thought__bubble,
-.feeding-thought__dot {
+.feeding-thought-bubble,
+.feeding-thought-dot {
   position: absolute;
   border-radius: 50%;
   --paint-shadow: transparent;
 }
 
-.feeding-thought__bubble {
+.feeding-thought-bubble {
   top: 0;
   right: 0;
   width: 80%;
@@ -70,14 +70,14 @@
   animation: pulse 1.6s ease-in-out infinite;
 }
 
-.feeding-thought__dot {
+.feeding-thought-dot {
   left: 12%;
   bottom: 22%;
   width: 14%;
   aspect-ratio: 1;
 }
 
-.feeding-thought__dot--small {
+.feeding-thought-dot--small {
   left: 0;
   bottom: 6%;
   width: 8%;
@@ -156,7 +156,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .feeding-animal,
-  .feeding-thought__bubble {
+  .feeding-thought-bubble {
     animation: none !important;
   }
 

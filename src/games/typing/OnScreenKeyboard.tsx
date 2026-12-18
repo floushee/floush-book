@@ -12,7 +12,7 @@ export function OnScreenKeyboard({ layout, highlightedLabel, onKeyPress }: OnScr
   return (
     <div className="on-screen-keyboard">
       {layout.map((keys, rowIndex) => (
-        <div key={rowIndex} className="on-screen-keyboard__row">
+        <div key={rowIndex} className="on-screen-keyboard-row">
           {keys.map(({ code, label }) => (
             <button
               key={code}

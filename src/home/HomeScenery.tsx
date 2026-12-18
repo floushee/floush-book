@@ -6,7 +6,7 @@ export function HomeScenery() {
   return (
     <div className="home-scenery" aria-hidden="true">
       {/* The sky: a watercolor band across the whole top, with a soft wavy lower edge. */}
-      <svg className="home-scenery__sky-band" viewBox="0 0 1280 300" preserveAspectRatio="none">
+      <svg className="home-scenery-sky-band" viewBox="0 0 1280 300" preserveAspectRatio="none">
         <path
           d="M-30 -30 H1310 V236 C1140 272 980 226 800 252 C600 280 420 232 240 258 C140 272 60 250 -30 262 Z"
           fill={palette.sky}
@@ -15,14 +15,14 @@ export function HomeScenery() {
         />
       </svg>
 
-      <svg className="home-scenery__sky" viewBox="0 0 560 280">
+      <svg className="home-scenery-sky" viewBox="0 0 560 280">
         <g transform="translate(96 64)">
           <path d={CLOUD_SHAPE} fill={CLOUD_COLOR} filter="url(#paint-wash)" transform="translate(2 3)" />
           <path d={CLOUD_SHAPE} fill="none" stroke={palette.ink} strokeWidth={3} strokeLinejoin="round" filter="url(#paint-ink)" />
         </g>
       </svg>
 
-      <svg className="home-scenery__sun" viewBox="0 0 240 240">
+      <svg className="home-scenery-sun" viewBox="0 0 240 240">
         {/* A light halo under the yellow glow, so the glow stays warm on the blue sky. */}
         <circle cx="120" cy="110" r="104" fill={palette.card} opacity={0.85} filter="url(#paint-wash)" />
         <circle cx="120" cy="110" r="110" fill={palette.sun} opacity={0.22} filter="url(#paint-wash)" />
@@ -33,7 +33,7 @@ export function HomeScenery() {
         </g>
       </svg>
 
-      <svg className="home-scenery__hills" viewBox="0 0 1280 160" preserveAspectRatio="none">
+      <svg className="home-scenery-hills" viewBox="0 0 1280 160" preserveAspectRatio="none">
         <path
           d="M-20 50 C200 10 380 44 560 30 C760 14 960 56 1280 22 V200 H-20 Z"
           fill={palette.sage}
@@ -82,7 +82,7 @@ function Clouds() {
       {CLOUDS.map((cloud, index) => (
         <svg
           key={index}
-          className="home-scenery__cloud"
+          className="home-scenery-cloud"
           viewBox="10 8 132 64"
           style={{ left: cloud.left, top: cloud.top, width: cloud.width }}
         >

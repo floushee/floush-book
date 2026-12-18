@@ -33,7 +33,7 @@
 }
 
 /* The key's color, painted onto the lower part of a white key. */
-.piano-key__color {
+.piano-key-color {
   position: absolute;
   inset: 52% 7px 7px 7px;
   border-radius: 6px 6px 16px 16px;
@@ -68,12 +68,12 @@
   --paint-fill: #5A4E49;
 }
 
-.piano-key__note-name {
+.piano-key-note-name {
   position: relative;
   font-size: clamp(1.4rem, 3.2vw, 2.1rem);
 }
 
-.piano-key__computer-key {
+.piano-key-computer-key {
   min-width: 2.1rem;
   padding: 0.1rem 0.45rem;
   border-radius: 9px;

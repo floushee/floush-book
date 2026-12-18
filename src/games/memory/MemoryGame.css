@@ -38,18 +38,18 @@
  * away. Both faces stay fully visible all the time otherwise, so no face can
  * get stuck invisible, as could happen with the earlier opacity swap.
  */
-.memory-card__inner {
+.memory-card-inner {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   transition: rotate 0.35s ease-in-out;
 }
 
-.memory-card--open .memory-card__inner {
+.memory-card--open .memory-card-inner {
   rotate: y 180deg;
 }
 
-.memory-card__face {
+.memory-card-face {
   position: absolute;
   inset: 0;
   display: flex;
@@ -65,7 +65,7 @@
  * see-through, and some browsers still draw the hidden face's paint, so
  * without it the purple back would shine through the open card.
  */
-.memory-card__front {
+.memory-card-front {
   rotate: y 180deg;
   background: var(--color-card);
 }
@@ -79,12 +79,12 @@
 }
 
 /* The back: plum paint with a light splash in the middle. All backs look the same. */
-.memory-card__back {
+.memory-card-back {
   --paint-fill: var(--color-plum);
   background: var(--color-plum);
 }
 
-.memory-card__back-pattern {
+.memory-card-back-pattern {
   width: 45%;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -93,7 +93,7 @@
   filter: url(#paint-wash);
 }
 
-.memory-card__picture {
+.memory-card-picture {
   font-size: calc(var(--card-size) * 0.55);
   line-height: 1;
   /* Soften the emoji, so it looks painted like everything else. */
@@ -101,7 +101,7 @@
 }
 
 /* A found pair: green outline, and a little hop. They stay on the board. */
-.memory-card--found .memory-card__front {
+.memory-card--found .memory-card-front {
   --ink-color: var(--color-sage-dark);
   --ink-width: 6px;
   animation: pop 0.4s ease-out;
@@ -111,22 +111,22 @@
  * Two different cards: a small wobble before they turn back.
  * The whole card moves (not only its front), so the back never peeks out from behind.
  */
-.memory-card--mismatch .memory-card__inner {
+.memory-card--mismatch .memory-card-inner {
   animation: shake 0.4s 0.3s;
 }
 
 /* All pairs found: the whole board bounces. */
-.memory-board--finished .memory-card__inner {
+.memory-board--finished .memory-card-inner {
   animation: bounce 0.3s ease-in-out 4 alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .memory-card__inner {
+  .memory-card-inner {
     transition: none;
     animation: none !important;
   }
 
-  .memory-card__front {
+  .memory-card-front {
     animation: none !important;
   }
 }

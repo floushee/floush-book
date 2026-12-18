@@ -74,22 +74,22 @@ export default function MathGame() {
       <StarProgress stars={stars} starsPerRound={starsPerRound} />
 
       <div className="math-task">
-        <div className="math-task__number">
+        <div className="math-task-number">
           <span>{task.left}</span>
           <DotGroup count={task.left} crossedOutCount={isSubtraction ? task.right : 0} />
         </div>
 
-        <span className="math-task__symbol">{task.operator}</span>
+        <span className="math-task-symbol">{task.operator}</span>
 
-        <div className="math-task__number">
+        <div className="math-task-number">
           <span>{task.right}</span>
           <DotGroup count={task.right} crossedOutCount={isSubtraction ? task.right : 0} />
         </div>
 
-        <span className="math-task__symbol">=</span>
+        <span className="math-task-symbol">=</span>
 
-        <div className={`math-task__answer math-task__answer--${feedback} painted`} aria-label={texts.answerLabel}>
-          {typedAnswer || <span className="math-task__cursor">?</span>}
+        <div className={`math-task-answer math-task-answer--${feedback} painted`} aria-label={texts.answerLabel}>
+          {typedAnswer || <span className="math-task-cursor">?</span>}
         </div>
       </div>
 

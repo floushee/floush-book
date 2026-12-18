@@ -13,7 +13,7 @@
   to { translate: calc(100vw + 80px) 0; }
 }
 
-.flying-bird__float {
+.flying-bird-float {
   animation: float 2.6s ease-in-out infinite alternate;
 }
 
@@ -23,7 +23,7 @@
 }
 
 /* The wing swings around the shoulder. */
-.flying-bird__wing {
+.flying-bird-wing {
   transform-box: view-box;
   transform-origin: 27px 26px;
   animation: flap 0.32s ease-in-out infinite alternate;
@@ -72,7 +72,7 @@
 }
 
 /* Up and down: nose up on the way up, a little squash on landing. */
-.hopping-rabbit__jump {
+.hopping-rabbit-jump {
   transform-origin: 50% 100%;
   animation: jump var(--hop-seconds) var(--head-start) infinite;
 }
@@ -86,7 +86,7 @@
 }
 
 /* The hind leg kicks back from the hip as the rabbit takes off. */
-.rabbit__hind-leg {
+.rabbit-hind-leg {
   transform-box: view-box;
   transform-origin: 32px 48px;
   animation: kick var(--hop-seconds) var(--head-start) infinite;
@@ -99,7 +99,7 @@
 }
 
 /* The front leg reaches forward in the air. */
-.rabbit__front-leg {
+.rabbit-front-leg {
   transform-box: view-box;
   transform-origin: 61px 59px;
   animation: reach var(--hop-seconds) var(--head-start) infinite;
@@ -111,13 +111,13 @@
 }
 
 /* The ears sway all the time, each a little differently, like the birds' wings. */
-.rabbit__ear {
+.rabbit-ear {
   transform-box: view-box;
   transform-origin: 67px 26px;
   animation: ear-sway 1.3s ease-in-out infinite alternate;
 }
 
-.rabbit__ear--far {
+.rabbit-ear--far {
   transform-origin: 75px 25px;
   animation-duration: 1.7s;
   animation-delay: -0.6s;
@@ -128,7 +128,7 @@
   to { rotate: 8deg; }
 }
 
-.rabbit__nose {
+.rabbit-nose {
   transform-box: fill-box;
   transform-origin: center;
   animation: twitch 0.45s ease-in-out infinite alternate;
@@ -141,14 +141,14 @@
 /* Without motion, the animals stay where they are, in the sky and in the grass. */
 @media (prefers-reduced-motion: reduce) {
   .flying-bird,
-  .flying-bird__float,
-  .flying-bird__wing,
+  .flying-bird-float,
+  .flying-bird-wing,
   .hopping-rabbit,
-  .hopping-rabbit__jump,
-  .rabbit__hind-leg,
-  .rabbit__front-leg,
-  .rabbit__ear,
-  .rabbit__nose {
+  .hopping-rabbit-jump,
+  .rabbit-hind-leg,
+  .rabbit-front-leg,
+  .rabbit-ear,
+  .rabbit-nose {
     animation-play-state: paused;
   }
 }

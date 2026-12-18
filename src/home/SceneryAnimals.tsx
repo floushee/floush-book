@@ -63,7 +63,7 @@ export function FlyingBirds() {
           }
         >
           {/* Inside the flight across the screen, the bird also floats gently up and down. */}
-          <div className="flying-bird__float" style={{ animationDelay: `-${index * 1.3}s` }}>
+          <div className="flying-bird-float" style={{ animationDelay: `-${index * 1.3}s` }}>
             <Bird color={bird.color} size={bird.size} />
           </div>
         </div>
@@ -90,7 +90,7 @@ export function HoppingRabbits() {
           }
         >
           {/* The outer element walks left and right; this one jumps up and down. */}
-          <div className="hopping-rabbit__jump">
+          <div className="hopping-rabbit-jump">
             <Rabbit furColor={rabbit.furColor} size={rabbit.size} />
           </div>
         </div>
@@ -125,7 +125,7 @@ function Bird({ color, size }: { color: string; size: number }) {
       <PaintedPart d={BIRD_TAIL} fill={color} />
       <PaintedPart d={BIRD_BEAK} fill={palette.mustard} inkWidth={2.5} />
       <PaintedPart d={BIRD_BODY} fill={color} />
-      <PaintedPart className="flying-bird__wing" d={BIRD_WING} fill={palette.card} inkWidth={3} />
+      <PaintedPart className="flying-bird-wing" d={BIRD_WING} fill={palette.card} inkWidth={3} />
       <circle cx="47" cy="20" r="2" fill={palette.ink} />
     </AnimalCanvas>
   );
@@ -140,20 +140,20 @@ function Rabbit({ furColor, size }: { furColor: string; size: number }) {
   return (
     <AnimalCanvas size={size} viewBox="0 0 100 80">
       <g transform="rotate(12 75 26)">
-        <PaintedPart className="rabbit__ear rabbit__ear--far" d={ellipsePath(75, 12, 5, 14)} fill={furColor} inkWidth={3} />
+        <PaintedPart className="rabbit-ear rabbit-ear--far" d={ellipsePath(75, 12, 5, 14)} fill={furColor} inkWidth={3} />
       </g>
       <PaintedPart d={ellipsePath(19, 47, 7)} fill={palette.card} inkWidth={3} />
       <PaintedPart d={ellipsePath(44, 52, 25, 17)} fill={furColor} />
 
-      <g className="rabbit__hind-leg">
+      <g className="rabbit-hind-leg">
         <PaintedPart d={ellipsePath(37, 68, 13, 4.5)} fill={furColor} inkWidth={3} />
         <PaintedPart d={ellipsePath(32, 56, 13, 12)} fill={furColor} />
       </g>
-      <PaintedPart className="rabbit__front-leg" d={ellipsePath(61, 66, 4.5, 8)} fill={furColor} inkWidth={3} />
+      <PaintedPart className="rabbit-front-leg" d={ellipsePath(61, 66, 4.5, 8)} fill={furColor} inkWidth={3} />
 
       <PaintedPart d={ellipsePath(72, 38, 14, 13)} fill={furColor} />
       <g transform="rotate(-8 67 27)">
-        <g className="rabbit__ear">
+        <g className="rabbit-ear">
           <PaintedPart d={ellipsePath(67, 12, 5.5, 15)} fill={furColor} inkWidth={3} />
           <path d={ellipsePath(67, 13, 2.5, 10)} fill={palette.terracottaLight} filter="url(#paint-wash)" />
         </g>
@@ -163,7 +163,7 @@ function Rabbit({ furColor, size }: { furColor: string; size: number }) {
       <circle cx="74" cy="44" r="3.5" fill={palette.terracottaLight} filter="url(#paint-wash)" />
       <circle cx="77" cy="35" r="2.4" fill={palette.ink} />
       <circle cx="77.8" cy="34.2" r="0.8" fill={palette.card} />
-      <circle className="rabbit__nose" cx="85" cy="39" r="2.2" fill={palette.terracotta} />
+      <circle className="rabbit-nose" cx="85" cy="39" r="2.2" fill={palette.terracotta} />
       <g fill="none" strokeLinecap="round" filter="url(#paint-ink)">
         <path d="M84 42 Q82 44.5 79.5 43" stroke={palette.ink} strokeWidth={1.6} />
         <path d="M84 40 L96 37 M84 41.5 L96 43" stroke={palette.inkFaded} strokeWidth={1.4} />

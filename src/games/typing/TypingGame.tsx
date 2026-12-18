@@ -78,7 +78,7 @@ export default function TypingGame() {
         aria-hidden="true"
       >
         <PaintBlob color={palette.blueLight} edgeColor={palette.blue} variant={currentWord.word.length} />
-        <span className="typing-picture__emoji">{currentWord.picture}</span>
+        <span className="typing-picture-emoji">{currentWord.picture}</span>
       </div>
 
       {/* Changing the key re-creates the row, which replays the shake animation after each mistake. */}

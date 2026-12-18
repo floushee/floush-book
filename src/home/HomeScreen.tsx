@@ -19,12 +19,12 @@ export function HomeScreen() {
       <HomeScenery />
       <MusicToggle />
 
-      <div className="home__title-area">
+      <div className="home-title-area">
         <BrushStroke />
-        <h1 className="home__title">{texts.appTitle}</h1>
+        <h1 className="home-title">{texts.appTitle}</h1>
       </div>
 
-      <nav className="home__games">
+      <nav className="home-games">
         {games.map((game, index) => (
           <GameCard key={game.id} game={game} blobVariant={index} />
         ))}
@@ -43,11 +43,11 @@ function GameCard({ game, blobVariant }: { game: GameDefinition; blobVariant: nu
 
   return (
     <button className="game-card painted" onClick={openGame}>
-      <span className="game-card__picture">
+      <span className="game-card-picture">
         <PaintBlob color={game.lightColor} edgeColor={game.color} variant={blobVariant} />
         <Icon size={100} />
       </span>
-      <span className="game-card__title">{title}</span>
+      <span className="game-card-title">{title}</span>
       {/* The card's outline. The radius matches .game-card's border-radius. */}
       <InkFrame radius={28} seed={blobVariant + 1} />
     </button>
@@ -57,7 +57,7 @@ function GameCard({ game, blobVariant }: { game: GameDefinition; blobVariant: nu
 /** A mustard brush stroke under the title. */
 function BrushStroke() {
   return (
-    <svg className="home__brush-stroke" viewBox="0 0 420 40" aria-hidden="true">
+    <svg className="home-brush-stroke" viewBox="0 0 420 40" aria-hidden="true">
       <path
         d="M14 26 C120 10 270 32 406 16"
         fill="none"

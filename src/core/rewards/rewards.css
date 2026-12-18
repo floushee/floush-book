@@ -24,11 +24,11 @@
   z-index: 10;
 }
 
-.celebration__star {
+.celebration-star {
   display: flex;
   animation: bounce 0.6s ease-in-out infinite alternate;
 }
 
-.celebration__star--big {
+.celebration-star--big {
   animation-delay: 0.3s;
 }

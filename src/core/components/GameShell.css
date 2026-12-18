@@ -4,7 +4,7 @@
   height: 100%;
 }
 
-.game-shell__header {
+.game-shell-header {
   position: relative;
   display: flex;
   align-items: center;
@@ -16,7 +16,7 @@
   isolation: isolate; /* keeps the band (z-index -1) behind the header's content */
 }
 
-.game-shell__band {
+.game-shell-band {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -25,7 +25,7 @@
 }
 
 /* The way back home: wide, sun-yellow and with a big arrow, so children notice it. */
-.game-shell__back-button {
+.game-shell-back-button {
   margin-left: auto; /* pushes the button to the right end of the header */
   display: flex;
   align-items: center;
@@ -38,16 +38,16 @@
   transition: transform 0.1s;
 }
 
-.game-shell__back-button:hover {
+.game-shell-back-button:hover {
   transform: scale(1.05);
 }
 
-.game-shell__back-button:active {
+.game-shell-back-button:active {
   transform: translate(3px, 4px);
 }
 
 /* Every few seconds the arrow nudges to the left, inviting a tap. */
-.game-shell__back-arrow {
+.game-shell-back-arrow {
   display: flex;
   animation: nudge-left 3s ease-in-out infinite;
 }
@@ -60,19 +60,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-shell__back-arrow {
+  .game-shell-back-arrow {
     animation: none;
   }
 }
 
-.game-shell__title {
+.game-shell-title {
   margin: 0;
   font-size: 2.75rem;
   line-height: 1;
   letter-spacing: 1px;
 }
 
-.game-shell__content {
+.game-shell-content {
   flex: 1;
   min-height: 0;
   padding: 1rem;

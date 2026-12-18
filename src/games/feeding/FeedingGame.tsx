@@ -98,9 +98,9 @@ export default function FeedingGame() {
           role="img"
           aria-label={texts.animalWants(texts.animals[meal.animal], texts.foods[favoriteFood])}
         >
-          <span className="feeding-thought__dot feeding-thought__dot--small painted" />
-          <span className="feeding-thought__dot painted" />
-          <span className="feeding-thought__bubble painted">
+          <span className="feeding-thought-dot feeding-thought-dot--small painted" />
+          <span className="feeding-thought-dot painted" />
+          <span className="feeding-thought-bubble painted">
             <span className="feeding-food-picture">{FOOD_PICTURES[favoriteFood]}</span>
           </span>
         </div>
