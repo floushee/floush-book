@@ -4,7 +4,7 @@
  *   npm run app       builds the web app into dist/ and opens it in kiosk mode
  *   npm run app:dev   opens the Vite dev server in a normal window, with DevTools
  *
- * Parents close the app with Alt+F4 (Cmd+Q on macOS).
+ * Parents close the app with Ctrl+Shift+Q (Cmd+Shift+Q on macOS).
  */
 import { app, BrowserWindow, Menu } from 'electron';
 import path from 'node:path';
@@ -43,6 +43,7 @@ async function openWindow() {
   });
 
   keepInsideTheApp(window.webContents);
+  quitOnParentShortcut(window.webContents);
 
   if (isDevelopment) {
     await window.loadURL(await startDevServer());
@@ -61,6 +62,22 @@ function keepInsideTheApp(webContents) {
   // A pinch on a touchpad or touch screen would zoom the page; children do that by accident.
   // (Ctrl + mouse wheel and Ctrl + plus only zoom through the menu, which is gone.)
   webContents.setVisualZoomLevelLimits(1, 1);
+}
+
+/**
+ * Ctrl+Shift+Q (Cmd+Shift+Q on macOS) closes the app. The kiosk window has no frame and no menu,
+ * and Alt+F4 does not reach it under every Linux desktop, so the app listens for this itself.
+ * Three keys at once are hard to press by accident, even while mashing keys in the typing game.
+ */
+function quitOnParentShortcut(webContents) {
+  webContents.on('before-input-event', (event, input) => {
+    const commandKey = process.platform === 'darwin' ? input.meta : input.control;
+    const isQuitShortcut = input.type === 'keyDown' && commandKey && input.shift && input.code === 'KeyQ';
+    if (!isQuitShortcut) return;
+
+    event.preventDefault();
+    app.quit();
+  });
 }
 
 /** Starts Vite inside Electron, so `npm run app:dev` needs no second terminal. */

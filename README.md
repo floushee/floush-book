@@ -72,7 +72,7 @@ SIL Open Font License; the license texts are next to the font files.
 reach other tabs, websites or the desktop: it is full screen without a window
 frame, Escape and F11 do not leave it, and there is no menu (so no reload, zoom
 or DevTools shortcuts). Links and new windows are blocked. Parents close it with
-Alt+F4 (Cmd+Q on macOS).
+Ctrl+Shift+Q (Cmd+Shift+Q on macOS).
 
 The build uses relative paths (`base: './'`) and hash routing, which is why
 `dist/` works when loaded from disk.
